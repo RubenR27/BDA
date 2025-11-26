@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama ER - Parques de Bomberos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .diagram-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        .class-box {
+            border: 2px solid #000;
+            background-color: #FFFACD;
+            padding: 10px;
+            margin: 20px;
+            display: inline-block;
+            min-width: 200px;
+            vertical-align: top;
+        }
+        .class-name {
+            font-weight: bold;
+            font-size: 16px;
+            text-align: center;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #000;
+            margin-bottom: 8px;
+        }
+        .attribute {
+            font-size: 12px;
+            padding: 2px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0 10px 0;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-left: 4px solid #3498db;
+        }
+        .association {
+            background-color: #e8f5e9;
+            padding: 15px;
+            margin: 10px 20px;
+            border-left: 4px solid #4caf50;
+            border-radius: 4px;
+        }
+        .association-title {
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 5px;
+        }
+        .cardinality {
+            color: #1976d2;
+            font-weight: bold;
+        }
+        .weak-class {
+            border: 2px dashed #d32f2f;
+            background-color: #ffebee;
+        }
+        .association-class {
+            border: 2px solid #7b1fa2;
+            background-color: #f3e5f5;
+        }
+        .restrictions {
+            background-color: #fff9c4;
+            padding: 15px;
+            margin: 20px;
+            border: 2px solid #f57f17;
+            border-radius: 4px;
+        }
+        .restrictions-title {
+            font-weight: bold;
+            color: #f57f17;
+            margin-bottom: 10px;
+        }
+        .legend {
+            background-color: #e3f2fd;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .legend-item {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="diagram-container">
+        <h1 style="text-align: center; color: #2c3e50;">Diagrama de Clases UML - Sistema de Parques de Bomberos</h1>
+        
+        <div class="legend">
+            <strong>Leyenda:</strong>
+            <div class="legend-item">📦 Clases normales (fondo amarillo claro)</div>
+            <div class="legend-item">📋 Clases débiles (borde discontinuo, fondo rojo claro)</div>
+            <div class="legend-item">🔗 Clases de asociación (borde morado, fondo morado claro)</div>
+        </div>
+
+        <!-- SECCIÓN 1: UBICACIÓN -->
+        <div class="section">
+            <div class="section-title">1. UBICACIÓN Y ESTRUCTURA GEOGRÁFICA</div>
+            
+            <div class="class-box">
+                <div class="class-name">POBLACION</div>
+                <div class="attribute">cod_poblacion: {id}: char</div>
+                <div class="attribute">nombre: {1..1}: char</div>
+                <div class="attribute">provincia: {1..1}: char</div>
+            </div>
+
+            <div class="class-box">
+                <div class="class-name">DISTRITO</div>
+                <div class="attribute">nombre_distrito: {id}: char</div>
+                <div class="attribute">num_habitantes: {1..1}: int</div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">POBLACION ──tiene──> DISTRITO</div>
+                <div>Cardinalidad: POBLACION <span class="cardinality">(1..1)</span> ── <span class="cardinality">(0..*)</span> DISTRITO</div>
+                <div>Una población tiene cero o más distritos; un distrito pertenece a una población</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: PARQUES -->
+        <div class="section">
+            <div class="section-title">2. PARQUES DE BOMBEROS</div>
+            
+            <div class="class-box">
+                <div class="class-name">PARQUE_BOMBEROS</div>
+                <div class="attribute">cod_parque: {id}: char</div>
+                <div class="attribute">nombre: {unico1}: {1..1}: char</div>
+                <div class="attribute">calle: {1..1}: char</div>
+                <div class="attribute">numero: {1..1}: char</div>
+                <div class="attribute">cod_poblacion: {1..1}: char</div>
+                <div class="attribute">nombre_distrito: {1..1}: char</div>
+            </div>
+
+            <div class="class-box">
+                <div class="class-name">TELEFONO_CONTACTO</div>
+                <div class="attribute">numero_telefono: {id}: char</div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">DISTRITO ──contiene──> PARQUE_BOMBEROS</div>
+                <div>Cardinalidad: DISTRITO <span class="cardinality">(1..1)</span> ── <span class="cardinality">(1..*)</span> PARQUE_BOMBEROS</div>
+                <div>Un parque pertenece a un distrito; un distrito tiene al menos un parque</div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">PARQUE_BOMBEROS ──tiene──> TELEFONO_CONTACTO</div>
+                <div>Cardinalidad: PARQUE <span class="cardinality">(1..1)</span> ── <span class="cardinality">(0..*)</span> TELEFONO</div>
+                <div>Un parque puede tener varios teléfonos de contacto</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: PERSONAL -->
+        <div class="section">
+            <div class="section-title">3. PERSONAL Y COMPETENCIAS</div>
+            
+            <div class="class-box">
+                <div class="class-name">BOMBERO</div>
+                <div class="attribute">dni: {id}: char</div>
+                <div class="attribute">nombre: {1..1}: char</div>
+                <div class="attribute">fecha_nac: {1..1}: date</div>
+                <div class="attribute">rango: {0..1}: char</div>
+                <div class="attribute">turno: {0..1}: char</div>
+                <div class="attribute">disponible: {0..1}: boolean</div>
+            </div>
+
+            <div class="class-box">
+                <div class="class-name">COMPETENCIA</div>
+                <div class="attribute">cod_competencia: {id}: char</div>
+                <div class="attribute">descripcion: {1..1}: char</div>
+            </div>
+
+            <div class="class-box association-class">
+                <div class="class-name">BOMBERO_COMPETENCIA</div>
+                <div style="font-style: italic; font-size: 11px; margin-bottom: 5px;">(Clase de Asociación)</div>
+                <div class="attribute">puntuacion: {1..1}: int</div>
+                <div class="attribute" style="color: #666;">{puntuacion entre 1 y 10}</div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">PARQUE_BOMBEROS ──trabaja_en──> BOMBERO</div>
+                <div>Cardinalidad: PARQUE <span class="cardinality">(1..1)</span> ── <span class="cardinality">(1..*)</span> BOMBERO</div>
+                <div>Un bombero trabaja en un parque; un parque tiene al menos un bombero</div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">BOMBERO ←── BOMBERO_COMPETENCIA ──→ COMPETENCIA</div>
+                <div>Cardinalidad: BOMBERO <span class="cardinality">(1..1)</span> ── <span class="cardinality">(1..*)</span> B_C ── <span class="cardinality">(0..*)</span> COMPETENCIA <span class="cardinality">(1..1)</span></div>
+                <div>Un bombero tiene al menos una competencia con una puntuación</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 4: VEHÍCULOS -->
+        <div class="section">
+            <div class="section-title">4. VEHÍCULOS Y SERVICIOS</div>
+            
+            <div class="class-box">
+                <div class="class-name">VEHICULO</div>
+                <div class="attribute">matricula: {id}: char</div>
+                <div class="attribute">descripcion: {1..1}: char</div>
+                <div class="attribute">estado: {0..1}: char</div>
+            </div>
+
+            <div class="class-box">
+                <div class="class-name">SERVICIO_VEHICULO</div>
+                <div class="attribute">id_servicio: {id}: char</div>
+                <div class="attribute">descripcion: {1..1}: char</div>
+                <div class="attribute">utilidad: {0..1}: char</div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">PARQUE_BOMBEROS ──posee──> VEHICULO</div>
+                <div>Cardinalidad: PARQUE <span class="cardinality">(1..1)</span> ── <span class="cardinality">(0..*)</span> VEHICULO</div>
+                <div>Un vehículo pertenece a un parque</div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">VEHICULO ←──dotado──→ SERVICIO_VEHICULO (N:M)</div>
+                <div>Cardinalidad: VEHICULO <span class="cardinality">(0..*)</span> ── <span class="cardinality">(1..*)</span> SERVICIO_VEHICULO</div>
+                <div>Un vehículo está dotado de al menos un servicio; un servicio puede estar en varios vehículos</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5: AVISOS Y SERVICIOS -->
+        <div class="section">
+            <div class="section-title">5. AVISOS Y GESTIÓN DE SERVICIOS</div>
+            
+            <div class="class-box">
+                <div class="class-name">AVISO</div>
+                <div class="attribute">num_aviso: {id}: int</div>
+                <div class="attribute">fecha_aviso: {id}: date</div>
+                <div class="attribute">hora_aviso: {1..1}: time</div>
+                <div class="attribute">dir_aviso: {1..1}: char</div>
+                <div class="attribute">tipo_aviso: {1..1}:</div>
+                <div class="attribute" style="margin-left: 20px;">(incidencias, incendio, rescate)</div>
+            </div>
+
+            <div class="class-box weak-class">
+                <div class="class-name">SERVICIO</div>
+                <div style="font-style: italic; font-size: 11px; margin-bottom: 5px;">(Clase Débil - depende de AVISO)</div>
+                <div class="attribute">id_servicio: {id}: int</div>
+                <div class="attribute">fecha_fin: {0..1}: date</div>
+                <div class="attribute">hora_fin: {0..1}: time</div>
+                <div class="attribute">incidencias: {0..1}: char</div>
+                <div class="attribute">estado: {1..1}:</div>
+                <div class="attribute" style="margin-left: 20px;">(finalizado o no)</div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">PARQUE_BOMBEROS ──recibe──> AVISO</div>
+                <div>Cardinalidad: PARQUE <span class="cardinality">(1..1)</span> ── <span class="cardinality">(0..*)</span> AVISO</div>
+                <div>Un parque recibe cero o más avisos</div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">AVISO ──genera──> SERVICIO (Dependencia débil)</div>
+                <div>Cardinalidad: AVISO <span class="cardinality">{id}</span> ── <span class="cardinality">(0..*)</span> SERVICIO</div>
+                <div>SERVICIO es débil: se identifica por el aviso que lo genera + id_servicio</div>
+                <div>Un aviso puede generar varios servicios (asignación de múltiples vehículos)</div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">SERVICIO ←──asigna_vehiculo──→ VEHICULO (N:M)</div>
+                <div>Cardinalidad: SERVICIO <span class="cardinality">(0..*)</span> ── <span class="cardinality">(1..*)</span> VEHICULO</div>
+                <div>Un servicio requiere al menos un vehículo; un vehículo puede estar en varios servicios</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 6: VIAJES -->
+        <div class="section">
+            <div class="section-title">6. ASIGNACIÓN DE BOMBEROS A SERVICIOS</div>
+            
+            <div class="class-box weak-class">
+                <div class="class-name">VIAJE</div>
+                <div style="font-style: italic; font-size: 11px; margin-bottom: 5px;">(Clase Débil - depende de SERVICIO)</div>
+                <div style="font-size: 11px; color: #666; margin-top: 5px;">
+                    Sin atributos propios. Representa qué bombero<br>
+                    viaja en qué vehículo de un servicio específico
+                </div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">SERVICIO ──compone──> VIAJE (Dependencia débil)</div>
+                <div>Cardinalidad: SERVICIO <span class="cardinality">{id}</span> ── <span class="cardinality">(0..*)</span> VIAJE</div>
+                <div>VIAJE es débil: se identifica completamente por SERVICIO + VEHICULO + BOMBERO</div>
+                <div>Un servicio puede tener múltiples viajes (uno por cada bombero asignado)</div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">VIAJE ──→ BOMBERO</div>
+                <div>Cardinalidad: VIAJE <span class="cardinality">(0..*)</span> ── <span class="cardinality">(1..1)</span> BOMBERO</div>
+                <div>Cada viaje es realizado por un bombero específico</div>
+            </div>
+
+            <div class="association">
+                <div class="association-title">VIAJE ──→ VEHICULO (implícita a través de SERVICIO)</div>
+                <div>Cada viaje está asociado a un vehículo del servicio</div>
+            </div>
+        </div>
+
+        <!-- RESTRICCIONES -->
+        <div class="restrictions">
+            <div class="restrictions-title">RESTRICCIONES DE INTEGRIDAD ADICIONALES:</div>
+            <ol>
+                <li>El <strong>num_aviso</strong> es único por día y parque (identificador compuesto: cod_parque + fecha_aviso + num_aviso)</li>
+                <li>Los <strong>bomberos</strong> y <strong>vehículos</strong> asignados a un servicio deben pertenecer al parque que recibió el aviso</li>
+                <li>Un <strong>bombero</strong> debe tener <strong>al menos una competencia</strong></li>
+                <li>La <strong>puntuación</strong> de BOMBERO_COMPETENCIA debe estar entre 1 y 10</li>
+                <li>Un <strong>parque</strong> pertenece a un <strong>distrito</strong> de la misma <strong>población</strong> donde está ubicado</li>
+                <li>El <strong>nombre</strong> de PARQUE_BOMBEROS es único (restricción de unicidad)</li>
+            </ol>
+        </div>
+
+        <!-- NOTAS -->
+        <div style="background-color: #e8eaf6; padding: 15px; margin: 20px; border-radius: 4px;">
+            <strong>NOTAS DE DISEÑO:</strong>
+            <ul>
+                <li><strong>SERVICIO</strong> es una clase débil porque representa una respuesta específica a un aviso. Se identifica por: cod_parque + fecha_aviso + num_aviso + id_servicio</li>
+                <li><strong>VIAJE</strong> es una clase débil que representa la asignación de un bombero específico a un vehículo específico dentro de un servicio. No tiene atributos propios.</li>
+                <li><strong>BOMBERO_COMPETENCIA</strong> es una clase de asociación porque añade información (puntuación) a la relación N:M entre bomberos y competencias</li>
+                <li>La relación entre VEHICULO y SERVICIO_VEHICULO es N:M porque un vehículo puede tener múltiples servicios (bomba, escalera, etc.) y un servicio puede estar en múltiples vehículos</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
